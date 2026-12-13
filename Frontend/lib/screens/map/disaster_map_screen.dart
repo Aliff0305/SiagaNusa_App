@@ -75,8 +75,9 @@ class _DisasterMapScreenState extends State<DisasterMapScreen> {
           ),
           children: [
             TileLayer(
-              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-              userAgentPackageName: 'id.siaganusa.siaganusa',
+              urlTemplate:
+                  'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
+              userAgentPackageName: 'com.example.flutter_application_1',
             ),
             MarkerLayer(
               markers: [
