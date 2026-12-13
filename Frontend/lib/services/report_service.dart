@@ -1,3 +1,5 @@
+import 'package:dio/dio.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:siaganusa/core/constants/api_constants.dart';
 import 'package:siaganusa/models/report_model.dart';
 import 'package:siaganusa/services/api_service.dart';
@@ -40,6 +42,7 @@ class ReportService {
     required String location,
     required String description,
     String? photoName,
+    XFile? photo,
   }) async {
     if (ApiConstants.useMock) {
       await Future.delayed(const Duration(milliseconds: 900));
@@ -48,21 +51,29 @@ class ReportService {
         category: category,
         location: location,
         description: description,
-        photoName: photoName,
+        photoName: photo?.name ?? photoName,
         createdAt: DateTime.now(),
         status: ReportStatus.pending,
       );
       _store.insert(0, report);
       return report;
     }
+    final formData = FormData.fromMap({
+      'title': category,
+      'disaster_type': category,
+      'location_name': location,
+      'description': description,
+      'latitude': 0.0,
+      'longitude': 0.0,
+      if (photo != null)
+        'image': MultipartFile.fromBytes(
+          await photo.readAsBytes(),
+          filename: photo.name,
+        ),
+    });
     final res = await ApiService.instance.post(
       ApiConstants.reports,
-      data: {
-        'category': category,
-        'location': location,
-        'description': description,
-        if (photoName != null) 'photo_name': photoName,
-      },
+      data: formData,
     );
     final data = (res is Map && res['data'] != null) ? res['data'] : res;
     return ReportModel.fromJson(data as Map<String, dynamic>);

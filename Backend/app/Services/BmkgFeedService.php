@@ -67,6 +67,13 @@ class BmkgFeedService
         }
 
         if ($response->failed()) {
+            \Illuminate\Support\Facades\Log::error("BMKG sync failed for [{$feedKey}]", [
+                'url' => $url,
+                'status' => $response->status(),
+                'response_headers' => $response->headers(),
+                'body_snippet' => mb_substr($response->body(), 0, 500),
+            ]);
+
             throw new RuntimeException("Failed to fetch BMKG feed [{$feedKey}] with HTTP {$response->status()}.");
         }
 

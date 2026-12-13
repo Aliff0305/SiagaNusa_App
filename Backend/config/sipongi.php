@@ -46,8 +46,7 @@ return [
             'query' => [
                 'late' => 24,
                 'satelit' => 'all-nasa-new',
-                'confidence' => ['low', 'medium', 'high'],
-                'provinsi' => '',
+                'confidence' => 'high,medium,low',
             ],
             'category' => 'hotspot',
             'ttl' => 300,

@@ -31,6 +31,8 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Registrasi berhasil.',
+            'token' => $token,
+            'user' => $user,
             'data' => [
                 'token' => $token,
                 'user' => $user,
@@ -57,6 +59,8 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Login berhasil.',
+            'token' => $token,
+            'user' => $user,
             'data' => [
                 'token' => $token,
                 'user' => $user,

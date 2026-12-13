@@ -21,6 +21,7 @@ Route::prefix('bmkg')->group(function () {
     Route::get('/sensors', fn (\App\Services\BmkgFeedService $s) => app(BmkgFeedController::class)->category('sensor', $s));
     Route::get('/spatial', fn (\App\Services\BmkgFeedService $s) => app(BmkgFeedController::class)->category('spatial', $s));
     Route::get('/events/mmi', fn (\App\Services\BmkgFeedService $s) => app(BmkgFeedController::class)->show('stationlist_mmi', $s));
+    Route::get('/last30tsunamievent', fn (\App\Services\BmkgFeedService $s) => app(BmkgFeedController::class)->show('gempaterkini', $s));
     Route::get('/{feed}', [BmkgFeedController::class, 'show']);
 });
 

@@ -58,15 +58,21 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     final provider = context.read<ReportProvider>();
-    await provider.submit(
-      category: _category,
-      location: _location.text.trim(),
-      description: _description.text.trim(),
-      photoName: _photo?.name,
-    );
-    if (!mounted) return;
-    Helpers.snack(context, 'Laporan terkirim. Tim akan memverifikasi.');
-    Navigator.pushReplacementNamed(context, RouteNames.reportHistory);
+    try {
+      await provider.submit(
+        category: _category,
+        location: _location.text.trim(),
+        description: _description.text.trim(),
+        photoName: _photo?.name,
+        photo: _photo,
+      );
+      if (!mounted) return;
+      Helpers.snack(context, 'Laporan terkirim. Tim akan memverifikasi.');
+      Navigator.pushReplacementNamed(context, RouteNames.reportHistory);
+    } catch (e) {
+      if (!mounted) return;
+      Helpers.snack(context, e.toString(), error: true);
+    }
   }
 
   @override

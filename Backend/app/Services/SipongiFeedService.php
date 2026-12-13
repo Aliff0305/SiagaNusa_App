@@ -25,7 +25,10 @@ class SipongiFeedService
         $cached = Cache::get($this->cacheKey($feedKey));
 
         $headers = [
-            'Accept' => 'application/json',
+            'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            'Accept' => 'application/json, text/plain, */*',
+            'Accept-Language' => 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7',
+            'Referer' => 'https://sipongi.gakkum.kehutanan.go.id/',
         ];
 
         if (is_array($cached)) {
@@ -59,6 +62,14 @@ class SipongiFeedService
         }
 
         if ($response->failed()) {
+            \Illuminate\Support\Facades\Log::error("Sipongi sync failed for [{$feedKey}]", [
+                'url' => $config['url'],
+                'query' => $config['query'] ?? [],
+                'status' => $response->status(),
+                'response_headers' => $response->headers(),
+                'body_snippet' => mb_substr($response->body(), 0, 500),
+            ]);
+
             throw new RuntimeException("Failed to fetch Sipongi feed [{$feedKey}] with HTTP {$response->status()}.");
         }
 

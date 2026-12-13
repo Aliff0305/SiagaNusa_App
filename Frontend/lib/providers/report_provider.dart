@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:siaganusa/models/report_model.dart';
 import 'package:siaganusa/services/report_service.dart';
 
@@ -29,18 +30,23 @@ class ReportProvider extends ChangeNotifier {
     required String location,
     required String description,
     String? photoName,
+    XFile? photo,
   }) async {
     _submitting = true;
     notifyListeners();
-    await _service.submit(
-      category: category,
-      location: location,
-      description: description,
-      photoName: photoName,
-    );
-    _reports = await _service.fetch();
-    _loaded = true;
-    _submitting = false;
-    notifyListeners();
+    try {
+      await _service.submit(
+        category: category,
+        location: location,
+        description: description,
+        photoName: photoName,
+        photo: photo,
+      );
+      _reports = await _service.fetch();
+      _loaded = true;
+    } finally {
+      _submitting = false;
+      notifyListeners();
+    }
   }
 }
