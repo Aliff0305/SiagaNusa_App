@@ -12,10 +12,10 @@ return [
     'feeds' => [
         // A. Data Event Gempa (Real-time & Terkini)
         'datagempa' => [
-            'url' => 'https://cdn.bmkg.go.id/datagempa.json',
+            'url' => 'https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json',
             'category' => 'realtime',
             'format' => 'json',
-            'cache_bust' => true,
+            'cache_bust' => false,
             'ttl' => 120,
             'sync_interval_minutes' => 1,
             'description' => 'Data gempa bumi utama/terkini',

@@ -30,7 +30,11 @@ class BmkgFeedService
         $url = $this->buildUrl($config);
 
         $cached = Cache::get($this->cacheKey($feedKey));
-        $headers = [];
+        $headers = [
+            'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            'Accept' => 'application/json, application/xml, text/xml, */*',
+            'Referer' => 'https://www.bmkg.go.id/',
+        ];
 
         if (is_array($cached)) {
             if (! empty($cached['etag'])) {
