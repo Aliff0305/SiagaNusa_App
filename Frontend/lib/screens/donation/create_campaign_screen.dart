@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:siaganusa/core/utils/helpers.dart';
 import 'package:siaganusa/core/utils/validators.dart';
 import 'package:siaganusa/models/disaster_model.dart';
+import 'package:siaganusa/providers/donation_provider.dart';
+import 'package:siaganusa/services/donation_service.dart';
 import 'package:siaganusa/widgets/common_widgets.dart';
 import 'package:siaganusa/widgets/custom_app_bar.dart';
 
@@ -35,15 +38,32 @@ class _CreateCampaignScreenState extends State<CreateCampaignScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _submitting = true);
-    // TODO: kirim ke backend. Saat ini hanya simulasi.
-    await Future.delayed(const Duration(milliseconds: 900));
-    if (!mounted) return;
-    setState(() => _submitting = false);
-    Helpers.snack(
-      context,
-      'Pengajuan terkirim. Kampanye dibuka setelah diverifikasi.',
-    );
-    Navigator.pop(context);
+    try {
+      final target = int.tryParse(
+            _target.text.replaceAll(RegExp(r'[^0-9]'), ''),
+          ) ??
+          0;
+      await DonationService().createCampaign(
+        title: _title.text.trim(),
+        description:
+            'Lokasi: ${_location.text.trim()}\nPenyelenggara: ${_organizer.text.trim()}\n\n${_description.text.trim()}',
+        category: _type.name,
+        targetAmount: target,
+      );
+      if (!mounted) return;
+      await context.read<DonationProvider>().load(force: true);
+      if (!mounted) return;
+      Helpers.snack(
+        context,
+        'Pengajuan terkirim. Kampanye dibuka setelah diverifikasi.',
+      );
+      Navigator.pop(context);
+    } catch (e) {
+      if (!mounted) return;
+      Helpers.snack(context, e.toString(), error: true);
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
   }
 
   @override

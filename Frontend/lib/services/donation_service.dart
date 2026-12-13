@@ -7,6 +7,31 @@ import 'package:siaganusa/services/api_service.dart';
 class DonationService {
   final List<DonationModel> _history = [];
 
+  Future<CampaignModel> createCampaign({
+    required String title,
+    required String description,
+    required String category,
+    required int targetAmount,
+  }) async {
+    final deadline = DateTime.now()
+        .add(const Duration(days: 30))
+        .toIso8601String()
+        .split('T')
+        .first;
+    final res = await ApiService.instance.post(
+      ApiConstants.campaigns,
+      data: {
+        'title': title,
+        'description': description,
+        'category': category,
+        'target_amount': targetAmount,
+        'deadline': deadline,
+      },
+    );
+    final data = (res is Map && res['data'] != null) ? res['data'] : res;
+    return CampaignModel.fromJson(data as Map<String, dynamic>);
+  }
+
   Future<List<CampaignModel>> fetchCampaigns() async {
     if (!ApiConstants.useMock) {
       final res = await ApiService.instance.get(ApiConstants.campaigns);
