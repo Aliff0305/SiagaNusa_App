@@ -76,7 +76,7 @@ class _DisasterMapScreenState extends State<DisasterMapScreen> {
           children: [
             TileLayer(
               urlTemplate:
-                  'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
+                  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
               userAgentPackageName: 'com.example.flutter_application_1',
             ),
             MarkerLayer(
